@@ -45,6 +45,7 @@ Related: [[SPACED_REPETITION]] | [[COMPETITIVE_ANALYSIS]]
     - [[#Phase 4 — Vocabulary System: "Organized Learning"]]
     - [[#Phase 5 — Launch Prep]]
     - [[#Phase 6 — Launch: "Ship It"]]
+    - [[#Phase 7 — v1.1: "First hundred users"]]
     - [[#V2 — Post-Launch Backlog]]
 
 ---
@@ -748,7 +749,7 @@ firebase hosting:channel:deploy debug-NNN --project wordpower-f2398 --expires 24
 
 This is now the recommended path for any "obfuscated stack at `main.dart.js:NNNN`" bug. The same approach diagnosed [#624](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/624) (existing-IndexedDB trap in `drift_flutter`, not the COOP/COEP regression everyone assumed).
 
-### Phase 5 — Launch Prep
+### Phase 5 — Launch Prep ✅ Closed 2026-05-20
 
 > [!info] Strategy pivot (2026-05-19)
 > The original Phase 5 ("Advanced Modes: Deep Practice") was descoped after Phase 4 closure. Phase 4 already ships a complete vocabulary-notebook-and-learning product end-to-end, so we're pulling forward only what genuinely affects launch quality and deferring the rest to [[#V2 — Post-Launch Backlog]]. The pivot trades 5–7 weeks of pre-launch polish for real-user signal at launch — FSRS in particular trains *better* on real telemetry than dogfood telemetry.
@@ -763,7 +764,7 @@ A short hardening sprint that pulls forward the launch-critical pieces from the 
 | Notifications (review reminders + streak nudges) | The one V2 feature that meaningfully affects launch retention. Day-1 / 7-day / 30-day numbers without push reminders will mislead subsequent product decisions. | [#715](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/715) |
 | Oxford API decision (re-evaluate) | Resolve [#513](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/513) before Phase 6 launch planning — either MW Learner's locks in as production primary, or Oxford re-enters if pricing has shifted. | [#513](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/513) |
 
-### Phase 6 — Launch: "Ship It"
+### Phase 6 — Launch: "Ship It" ✅ Shipped 2026-06-08 (web + iOS 1.0; onboarding carried to Phase 7)
 
 > **Platform:** Web + iOS (Android added post-launch if successful)
 
@@ -778,7 +779,35 @@ Polish and publish.
 | Store submission | iOS App Store + web deployment |
 | Analytics | Usage tracking, funnel analysis, crash reporting |
 
+### Phase 7 — v1.1: "First hundred users"
+
+> Scoped 2026-10-24.
+
+> [!info] Where v1.0 landed
+> Web went live at lexipower.app and iOS 1.0 reached the App Store on **2026-06-08** (free, no in-app purchase). Through 2026-10-24: no ratings, prod backend at ~19 API requests in 30 days, no product change merged since 2026-06-27. The launch epics ([#830](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/830), [#838](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/838), [#825](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/825)) are closed as done.
+
+**Purpose.** Make the app findable, startable and measurable, then let real usage decide what V2 is. Nothing in the V2 backlog gets built before retention can be read. Tracked as the GitHub milestone [v1.1 — First hundred users](https://github.com/AnunnakiCosmoCrew/WordPower-app/milestone/1) (due 2026-11-14).
+
+| Track | What ships | Issues |
+|---|---|---|
+| **1. Discoverability** | Astro marketing site at the `lexipower.app` root, the Flutter app on `app.lexipower.app`, four explainer pages, SEO basics, App Store listing refresh. Flutter renders to canvas, so the current root is invisible to search engines: this is the one structural blocker on organic acquisition. | Epic [#840](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/840): #841, #843–#848, [#833](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/833), [#1126](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/1126) |
+| **2. Measurement** | The three [[#10. Success Metrics]] defined as queries and verified against prod events; GA4 and Firebase Auth wired into the cosmocrew-metrics dashboard. | [#1127](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/1127), [cosmocrew-metrics#80](https://github.com/AnunnakiCosmoCrew/cosmocrew-metrics/issues/80) |
+| **3. First-run onboarding** | Three-screen collect → learn → review explainer, empty-notebook state with "add your first word" and a first-review nudge, each with an `integration_test` on three platforms. The Phase 6 onboarding deliverable, never built. | Epic [#1128](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/1128): #1129, #1130 |
+| **4. Release process** | Tag `v1.0.0` retroactively, move the CHANGELOG, write the release routine, ship `1.0.1` through it; finish the Actions-minutes cut. | Epic [#821](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/821): [#1131](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/1131), [#1068](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/1068) |
+
+**Decisions recorded with the scope (2026-10-24):**
+
+- **Dictionary:** Merriam-Webster Learner's stays the production primary with Free Dictionary fallback; Oxford does not re-enter (its terms ban persistent caching on affordable tiers, which breaks the one-call-per-word cache model, and there is no quality or cost pressure). Closes [#513](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/513). Reopen only on a real user signal about definition quality.
+- **Pricing:** the app stays free through v1.1. The subscription in [[#9. Monetization]] is not built until there is a retention curve to price against.
+- **Android:** still deferred ([#839](https://github.com/AnunnakiCosmoCrew/WordPower-app/issues/839), parked).
+- **V2:** every epic below is parked in Backlog without a milestone (comment on each epic dated 2026-10-24). The trigger to unpark is a measurable retention number from Track 2, not a calendar date.
+
+**Done when:** the marketing site is indexed and sends visitors to the store and the web app; the dashboard shows signed-up users, 7-day active and the three product metrics from real data; a fresh account sees the onboarding once; `v1.0.1` is tagged, released and in the App Store.
+
 ### V2 — Post-Launch Backlog
+
+> [!warning] Parked 2026-10-24
+> All nine epics stay in Backlog without a milestone until [[#Phase 7 — v1.1: "First hundred users"]] ships and retention is measurable. The 2026-05-19 rationale below still holds; the signal it waits for does not exist yet.
 
 Items originally scoped for Phase 5 ("Advanced Modes: Deep Practice") and deferred to a post-launch V2 milestone after the 2026-05-19 strategy pivot. Each lives in the GitHub backlog with full sub-issue breakdown under the `v2` label.
 
@@ -819,9 +848,13 @@ timeline
                           : Sync-divergence regression test
                           : Notifications
                           : Oxford API decision
-    Phase 6 — Launch : Onboarding, polish, beta testing
-                     : App Store + web deployment
-    V2 (post-launch) : FSRS migration
+    Phase 6 — Launch (shipped 2026-06-08) : Web + iOS 1.0 on the App Store
+                     : Polish, TestFlight beta
+    Phase 7 — v1.1 First hundred users : Marketing site + SEO + store listing
+                     : Success metrics on the dashboard
+                     : First-run onboarding
+                     : Release process, 1.0.1
+    V2 (parked until retention is measurable) : FSRS migration
                      : Semantic + contextual + gamified quizzes
                      : CSV import/export, offline upgrade
                      : Embedding domain suggestions
