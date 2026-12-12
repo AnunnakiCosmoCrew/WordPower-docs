@@ -11,8 +11,8 @@ WordPower is a personal word notebook app built with Flutter (Web → iOS → An
 ## Production does not depend on a local machine
 
 The founder's rule for every Luvita repository (2026-12-12): production is as independent of any
-local environment as it can be. It is the Twelve-Factor App approach (dev/prod parity, settings in
-the environment) plus infrastructure as code.
+local environment as it can be. It is the Twelve-Factor App approach (all twelve factors, listed at
+the end of this section) plus infrastructure as code.
 
 Apply each point where it fits this repository. A static site, a library or an app that runs on
 the user's own device has no live server, but its build and release still come from CI. Where a
@@ -38,6 +38,36 @@ states today's setup: work towards the goal and don't break today's setup.
 - A pull request that adds a step only one machine can do (a deploy or release by hand, a setting
   or secret in a local file, a path on one machine, a scheduled job on the Mac) says why in its
   body. The review treats a missing reason as a finding.
+
+### The twelve factors here
+
+All twelve Twelve-Factor rules, one line each for this repository. Where a line above already
+says it, the list points there. This is a documentation repository with nothing deployed from
+it, so the server factors say what holds here instead.
+
+1. **Codebase:** this repository is the one home of WordPower's documents, ADRs and spikes;
+   production code from a spike lands in `WordPower-app` (see `spikes/README.md`), never copied
+   back and forth by hand.
+2. **Dependencies:** the documents need no build. The spike and validation scripts have no
+   dependency file today; a new script declares and pins what it needs, and nothing is assumed
+   from the Mac.
+3. **Config:** nothing secret is committed; a script reads its keys from the environment (for
+   example `GEMINI_API_KEY` in `pipeline/validation/run_gemini_top1k.py`).
+4. **Backing services:** none for the repository; a spike that calls an outside API reaches it
+   through a key from settings.
+5. **Build, release, run:** not a server here: a commit on `main` is the release, and nothing is
+   built or published from it.
+6. **Processes:** not a server here: nothing runs live from this repository.
+7. **Port binding:** not a server here: nothing is served from this repository.
+8. **Concurrency:** not a server here: the app's scaling is decided in `WordPower-app` and its
+   ADRs (`adr/0002`, `adr/0003`).
+9. **Disposability:** not a server here: a spike's run leaves its findings and data as committed
+   files, so nothing depends on the machine it ran on.
+10. **Dev/prod parity:** not a server here: what is read locally is what is on `main`.
+11. **Logs:** not a server here: the repository keeps no logs, and each workflow's output is in
+    its Actions run.
+12. **Admin processes:** one-off tasks (a spike's measurement, a validation run) run from this
+    repository's code with settings from the environment, and their results are committed here.
 
 ## Repository Map
 
